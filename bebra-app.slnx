@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="bebra-app.csproj" />
+  <Project Path="tests/bebra-app.Tests/bebra-app.Tests.csproj" />
+</Solution>
