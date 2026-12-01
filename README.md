@@ -2,6 +2,8 @@
 
 Windows desktop (WinForms, .NET Framework 4.8, PerMonitorV2 DPI-aware) print-prepress image converter built with Magick.NET.
 
+![BEBRA converter screenshot](docs/demo.png)
+
 ## Features
 - Drag-and-drop queue with natural filename sorting for `.tif`/`.tiff`, `.pdf`, `.jpg`/`.jpeg`, `.png`, `.webp`, and `.bmp`
 - Exports LZW-compressed `.tif` files with per-file `Count` (`_Nsht`), `DPI`, and `Transparency`
