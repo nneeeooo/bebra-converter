@@ -44,8 +44,17 @@ jobs:
         run: dotnet test bebra-app.slnx -c Release --nologo
 
       - name: Build NSIS Installer
+        shell: pwsh
         run: |
-          & "C:\Program Files (x86)\NSIS\makensis.exe" /DVERSION=${{ steps.ver.outputs.version }} /DBUILD_DIR=bin\Release\net48 installer.nsi
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            if (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe") {
+              $env:PATH += ";C:\Program Files (x86)\NSIS"
+            } else {
+              choco install nsis -y --no-progress
+              $env:PATH += ";C:\Program Files (x86)\NSIS"
+            }
+          }
+          makensis /DVERSION=${{ steps.ver.outputs.version }} /DBUILD_DIR=bin\Release\net48 installer.nsi
 
       - name: Package Portable Zip
         shell: pwsh
