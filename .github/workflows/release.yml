@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (without v prefix, e.g. 0.1.1)'
+        required: true
+        default: '0.1.1'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $v = "${{ inputs.version }}"
+            $tag = "v$v"
+          } else {
+            $tag = "${{ github.ref_name }}"
+            $v = $tag.TrimStart('v')
+          }
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Build and Test (Release)
+        run: dotnet test bebra-app.slnx -c Release --nologo
+
+      - name: Build NSIS Installer
+        run: |
+          & "C:\Program Files (x86)\NSIS\makensis.exe" /DVERSION=${{ steps.ver.outputs.version }} /DBUILD_DIR=bin\Release\net48 installer.nsi
+
+      - name: Package Portable Zip
+        shell: pwsh
+        run: |
+          $stage = "publish-stage"
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          Copy-Item "bin\Release\net48\bebra-app.exe" $stage
+          Copy-Item "bin\Release\net48\bebra-app.exe.config" $stage
+          Copy-Item "bin\Release\net48\*.dll" $stage
+          Compress-Archive -Path "$stage\*" -DestinationPath "bebra-converter-${{ steps.ver.outputs.version }}-win-x64.zip" -Force
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: BEBRA converter ${{ steps.ver.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            bebra-converter-${{ steps.ver.outputs.version }}-setup.exe
+            bebra-converter-${{ steps.ver.outputs.version }}-win-x64.zip
