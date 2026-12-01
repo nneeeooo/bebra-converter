@@ -27,3 +27,10 @@
 - Keep `.resx` files in the same folder as their matching `.cs` files (`Form1.resx`, `About.resx`, `Resources.resx`).
 - Keep classic block `namespace ... { ... }` syntax in `Form1.cs`, `About.cs`, and `Resources.cs`, and `public` `get { return ...; }` properties in `Resources.cs`, so Visual Studio's `net48` WinForms Designer (`CodeDomSerializer`) parses them cleanly.
 - Keep `private IContainer components = null;` initialized in forms to avoid `CS0649`.
+
+## Release Changelogs
+- Maintain `CHANGELOG.md` at the repository root in Keep a Changelog format with `## [X.Y.Z] - YYYY-MM-DD` headings (matching tag `vX.Y.Z`).
+- Group entries under `### Added`, `### Fixed`, `### Changed`, and `### Removed` using concise, user-facing bullets (describe observable behavior, not internal commit hashes).
+- Add the new `## [X.Y.Z] - YYYY-MM-DD` section to `CHANGELOG.md` before pushing tag `vX.Y.Z`.
+- `.github/workflows/release.yml` automatically extracts the matching `[X.Y.Z]` section from `CHANGELOG.md` as the GitHub Release body (falling back to GitHub auto-generated notes if missing).
+

@@ -66,12 +66,38 @@ jobs:
           Copy-Item "bin\Release\net48\*.dll" $stage
           Compress-Archive -Path "$stage\*" -DestinationPath "bebra-converter-${{ steps.ver.outputs.version }}-win-x64.zip" -Force
 
+      - name: Extract Release Notes
+        id: notes
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.ver.outputs.version }}"
+          $lines = Get-Content "CHANGELOG.md"
+          $start = -1
+          $end = $lines.Count
+          for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match "^## \[$([regex]::Escape($ver))\]") {
+              $start = $i + 1
+              continue
+            }
+            if ($start -ge 0 -and $lines[$i] -match "^## \[") {
+              $end = $i
+              break
+            }
+          }
+          if ($start -ge 0) {
+            ($lines[$start..($end - 1)] -join "`n").Trim() | Set-Content "release-notes.md" -Encoding UTF8
+            "has_notes=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            "has_notes=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
           name: BEBRA converter ${{ steps.ver.outputs.tag }}
-          generate_release_notes: true
+          body_path: ${{ steps.notes.outputs.has_notes == 'true' && 'release-notes.md' || '' }}
+          generate_release_notes: ${{ steps.notes.outputs.has_notes != 'true' }}
           files: |
             bebra-converter-${{ steps.ver.outputs.version }}-setup.exe
             bebra-converter-${{ steps.ver.outputs.version }}-win-x64.zip
