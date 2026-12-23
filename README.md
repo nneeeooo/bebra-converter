@@ -1,6 +1,6 @@
 # <img src="app.ico" width="32" height="32" alt="BEBRA converter"> BEBRA converter
 
-Windows desktop (WinForms, .NET Framework 4.8, PerMonitorV2 DPI-aware) print-prepress image converter built with Magick.NET.
+**B**atch **E**xport, **B**order & **R**aster **A**utomation — Windows desktop (WinForms, .NET Framework 4.8, PerMonitorV2 DPI-aware) print-prepress image converter built with Magick.NET.
 
 ![BEBRA converter screenshot](docs/screenshot.png)
 
