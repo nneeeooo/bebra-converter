@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEBRA converter - Конвертер зображень для додрукарської підготовки на Windows</title>
+  <meta name="description" content="BEBRA (Batch Export, Border &amp; Raster Automation) - програма для Windows для пакетної додрукарської підготовки TIFF, PDF, JPG, PNG, WebP та BMP.">
+  <meta name="keywords" content="додрукарська підготовка, конвертер tiff lzw windows, pdf в tiff для друку, мітки різу, bebra converter, magick.net">
+  <meta name="author" content="Andrii Lytvyn">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#09090b">
+  <link rel="canonical" href="https://nneeeooo.github.io/bebra-converter/uk/">
+  <link rel="alternate" hreflang="en" href="https://nneeeooo.github.io/bebra-converter/">
+  <link rel="alternate" hreflang="uk" href="https://nneeeooo.github.io/bebra-converter/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://nneeeooo.github.io/bebra-converter/">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="BEBRA converter">
+  <meta property="og:url" content="https://nneeeooo.github.io/bebra-converter/uk/">
+  <meta property="og:title" content="BEBRA converter - Додрукарський конвертер зображень для Windows">
+  <meta property="og:description" content="Пакетна конвертація TIFF, PDF, JPG, PNG, WebP і BMP у LZW TIFF із мітками різу, керуванням DPI та автонеймінгом у мм.">
+  <meta property="og:image" content="https://nneeeooo.github.io/bebra-converter/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BEBRA converter - конвертер для додрукарської підготовки на Windows">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BEBRA converter - Додрукарський конвертер зображень для Windows">
+  <meta name="twitter:description" content="Пакетна конвертація TIFF, PDF, JPG, PNG, WebP і BMP у LZW TIFF із мітками різу, керуванням DPI та автонеймінгом у мм.">
+  <meta name="twitter:image" content="https://nneeeooo.github.io/bebra-converter/og.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://nneeeooo.github.io/bebra-converter/uk/#webpage",
+        "url": "https://nneeeooo.github.io/bebra-converter/uk/",
+        "inLanguage": "uk",
+        "name": "BEBRA converter - Додрукарський конвертер зображень для Windows",
+        "description": "Програма для Windows для пакетної додрукарської підготовки TIFF, PDF, JPG, PNG, WebP та BMP із LZW TIFF, мітками різу та автонеймінгом у мм.",
+        "isPartOf": {
+          "@id": "https://nneeeooo.github.io/bebra-converter/#app"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Головна",
+            "item": "https://nneeeooo.github.io/bebra-converter/uk/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://nneeeooo.github.io/bebra-converter/#app",
+        "name": "BEBRA converter",
+        "softwareVersion": "0.1.1",
+        "operatingSystem": "Windows 10, Windows 11 (x64)",
+        "applicationCategory": "MultimediaApplication",
+        "url": "https://nneeeooo.github.io/bebra-converter/uk/",
+        "downloadUrl": "https://github.com/nneeeooo/bebra-converter/releases/latest/download/bebra-converter-0.1.1-setup.exe",
+        "image": "https://nneeeooo.github.io/bebra-converter/og.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Andrii Lytvyn",
+          "url": "https://andriilytvyn.pp.ua"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #09090b;
+      --muted-bg: #18181b;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(ellipse 70% 42% at 50% 0%, rgba(6, 182, 212, 0.12), rgba(217, 70, 239, 0.05) 48%, transparent 72%), var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    main, .pig-wrap, footer { position: relative; z-index: 1; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+    .brand { font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--muted-bg);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    main { max-width: 960px; width: 100%; flex: 1; margin: 0 auto; padding: 64px 24px 48px; }
+    .hero { text-align: center; max-width: 660px; margin: 0 auto 44px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--muted-bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .hero-icon { display: block; margin: 0 auto 18px; width: 64px; height: 64px; image-rendering: auto; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--muted-bg); }
+    .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn.primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 48px;
+    }
+    .preview-img {
+      max-width: 100%;
+      width: 416px;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .doc-section {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      margin-top: 40px;
+    }
+    .doc-section h2.sec-title {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .doc-section p.sec-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .doc-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .doc-list li { margin-bottom: 8px; }
+    .doc-list strong { color: var(--text); font-weight: 500; }
+    code { overflow-wrap: anywhere; word-break: break-word; }
+    .code {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--muted-bg);
+      padding: 14px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      overflow-x: auto;
+      margin: 14px 0 0;
+      line-height: 1.65;
+    }
+    .doc-section a { color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+    .doc-section a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .nav { padding: 10px 14px; gap: 8px; }
+      .brand { font-size: 0.8rem; white-space: nowrap; }
+      .nav-links { gap: 10px; font-size: 0.8rem; }
+      main { padding: 40px 16px 36px; }
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      background: rgba(9, 9, 11, 0.78);
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #3f3f46; }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 svg { color: var(--muted); flex-shrink: 0; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+    .pig-wrap {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .pig-wrap { align-items: flex-end; padding-right: 48px; }
+    }
+    .pig-bubble {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      border-radius: 20px;
+      background: #fafafa;
+      color: #09090b;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      overflow-wrap: break-word;
+      margin-bottom: 4px;
+      transition: transform 0.2s;
+    }
+    .pig-bubble:hover { transform: translateY(-3px); }
+    .pig-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 36px;
+      width: 14px;
+      height: 14px;
+      background: #fafafa;
+      transform: rotate(45deg);
+      border-bottom-right-radius: 3px;
+    }
+    .pig-img {
+      width: 190px;
+      height: auto;
+      margin-bottom: -58px;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+      opacity: 0.85;
+      transition: filter 0.3s, opacity 0.3s;
+    }
+    .pig-wrap:hover .pig-img { filter: grayscale(0%); opacity: 1; }
+    footer {
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .footer-inner a { color: var(--text); text-decoration: none; }
+    .footer-inner a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="./">bebra-converter</a>
+      <div class="nav-links">
+        <a href="https://github.com/nneeeooo/bebra-converter/releases/latest">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>
+            <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>
+          </svg>
+          Релізи
+        </a>
+        <a href="https://github.com/nneeeooo/bebra-converter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          GitHub
+        </a>
+        <div class="lang-switch" role="group" aria-label="Мова">
+          <a class="lang-btn" href="../" hreflang="en">EN</a>
+          <a class="lang-btn active" href="./" hreflang="uk">UK</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-icon" src="../icon.png" alt="Іконка BEBRA converter">
+      <div class="tags">
+        <span class="tag">
+          <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+            <rect x="0" y="0" width="5.5" height="5.5" fill="#F25022"/>
+            <rect x="6.5" y="0" width="5.5" height="5.5" fill="#7FBA00"/>
+            <rect x="0" y="6.5" width="5.5" height="5.5" fill="#00A4EF"/>
+            <rect x="6.5" y="6.5" width="5.5" height="5.5" fill="#FFB900"/>
+          </svg>
+          Windows x64
+        </span>
+        <span class="tag">.NET 4.8 WinForms</span>
+        <span class="tag">Magick.NET 15.1</span>
+        <span class="tag">Інсталятор NSIS</span>
+      </div>
+      <h1>BEBRA converter</h1>
+      <p class="sub"><strong>B</strong>atch <strong>E</strong>xport, <strong>B</strong>order &amp; <strong>R</strong>aster <strong>A</strong>utomation — конвертер зображень для додрукарської підготовки на Windows. Пакетний експорт у LZW TIFF, мітки різу, DPI та автонеймінг у міліметрах.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/nneeeooo/bebra-converter/releases/latest/download/bebra-converter-0.1.1-setup.exe" download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          Завантажити інсталятор (x64)
+        </a>
+        <a class="btn" href="https://github.com/nneeeooo/bebra-converter/releases/latest/download/bebra-converter-0.1.1-win-x64.zip" download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+            <path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
+          </svg>
+          Портативний ZIP
+        </a>
+      </div>
+    </section>
+
+    <div class="preview-wrap">
+      <img class="preview-img" src="../screenshot.png" alt="Головне вікно BEBRA converter зі списком файлів, DPI, мітками різу та інспектором метаданих">
+    </div>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Можливості</h2>
+      <p class="sec-lead">Створено для швидкої додрукарської підготовки файлів <code>.tif</code>, <code>.tiff</code>, <code>.pdf</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.webp</code> та <code>.bmp</code>.</p>
+      <div class="grid">
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h6"/>
+            </svg>
+            Пакетний експорт LZW TIFF
+          </h2>
+          <p>Черга drag-and-drop із природним сортуванням, індивідуальними <code>Count</code>, <code>DPI</code>, <code>Transparency</code> та фоновою обробкою.</p>
+        </div>
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2v4H2"/><path d="M18 2v4h4"/><path d="M6 22v-4H2"/><path d="M18 22v-4h4"/><rect width="12" height="12" x="6" y="6"/>
+            </svg>
+            Мітки різу та автонеймінг
+          </h2>
+          <p>Сірі K-only CMYK або RGB мітки <code>corners</code> (4 мм) і <code>border</code> із товщиною за DPI та автоматичним додаванням розмірів <code>ШxВ</code> у мм.</p>
+        </div>
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
+            </svg>
+            Інспектор метаданих і захист
+          </h2>
+          <p>Перевірка розміру в мм, колірного простору, DPI, стиснення, ICC-профілю та шарів. Багатошарові TIFF блокуються до зведення.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Переваги</h2>
+      <ul class="doc-list">
+        <li><strong>Окремі параметри для кожного файлу:</strong> Виділяйте файли через <code>Ctrl+Click</code> або <code>Shift+Click</code>, щоб задати <strong>Count</strong>, <strong>DPI</strong>, <strong>Gray</strong>, <strong>Cut marks</strong> і <strong>Transparency</strong> для одного чи групи файлів.</li>
+        <li><strong>Підтримка High-DPI:</strong> Режим <code>PerMonitorV2</code> забезпечує чіткий інтерфейс на екранах Windows із масштабуванням 100%-200%+.</li>
+        <li><strong>Режим Rename Only:</strong> Стандартизуйте назви файлів із розмірами в мм, кількістю <code>_Nsht</code> та префіксом <code>print_</code> / папкою <code>druk\</code> без перекодування зображення.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Як працює конвеєр обробки</h2>
+      <p class="sec-lead">
+        Побудовано на базі Magick.NET 15.1 (<code>Q16-HDRI-OpenMP-x64</code>): уся обробка зображень виконується у фоновому потоці, тому інтерфейс не зависає на великих пакетах.
+      </p>
+      <ul class="doc-list">
+        <li><strong>Конвертація растру та TIFF:</strong> Зберігає плаский одношаровий LZW-стиснений <code>.tif</code> (<code>WriteLayers = false</code>). Виконує ресемплінг при зміні DPI та безпечно підставляє <code>72</code> DPI, якщо метадані відсутні.</li>
+        <li><strong>Растеризація PDF:</strong> Рендерить багатосторінкові PDF одразу в обраному DPI (8 біт, <code>TrimBox</code> і <code>CropBox</code>) через Ghostscript та нумерує сторінки (<code>_1</code>, <code>_2</code>, ...).</li>
+        <li><strong>Мітки різу:</strong> Малює чистим каналом K у CMYK (або сірим RGB для <code>sRGB</code> / <code>Adobe98</code>) без згладжування. Товщина лінії: <code>1 px</code> (&lt;600 DPI), <code>2 px</code> (600-899 DPI), <code>3 px</code> (&gt;=900 DPI).</li>
+        <li><strong>Захист від багатошарових TIFF:</strong> Зупиняє обробку з попередженням звести шари в Photoshop замість тихого сплющення.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Правила іменування файлів</h2>
+      <p class="sec-lead">
+        Розпізнає вже наявні розміри з латинською <code>x</code> та кириличною <code>х</code>, не дублює префікс <code>print_</code> і зберігає оригінальне розширення в режимі <strong>Rename Only</strong>.
+      </p>
+      <pre class="code">flyer.png              -> flyer_100x200_5sht.tif
+flyer.png (folder)     -> druk\flyer_100x200.tif
+poster_100x200.tif     -> print_poster_100x200.tif
+banner.jpg (rename)    -> print_banner_100x100_4sht.jpg
+book.pdf (page 3)      -> book_3_210x297.tif</pre>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Встановлення, Ghostscript та SmartScreen</h2>
+      <ul class="doc-list">
+        <li><strong>Інсталятор чи портативна версія:</strong> Оберіть <code>bebra-converter-0.1.1-setup.exe</code> для встановлення через NSIS у <code>Program Files\BEBRA converter</code> із ярликами в меню «Пуск» та на робочому столі. Або розпакуйте <code>bebra-converter-0.1.1-win-x64.zip</code> і запускайте <code>bebra-app.exe</code> напряму.</li>
+        <li><strong>Ghostscript для PDF:</strong> Растрові файли й TIFF працюють одразу. Для конвертації <code>.pdf</code> встановіть 64-бітний <a href="https://www.ghostscript.com/">Ghostscript</a> для Windows.</li>
+        <li><strong>Windows SmartScreen:</strong> Оскільки відкритий бінарник не має платного підпису, при першому запуску Windows може показати SmartScreen (<strong>Додатково</strong> -&gt; <strong>Виконати</strong>).</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Підтримка</h2>
+      <ul class="doc-list">
+        <li><strong>Вимоги:</strong> Windows 10 / Windows 11 (<code>x64</code>) та <code>.NET Framework 4.8</code>.</li>
+        <li><strong>Документація:</strong> Повна технічна вікі доступна в репозиторії в папці <a href="https://github.com/nneeeooo/bebra-converter/tree/main/wiki">wiki/</a>.</li>
+        <li><strong>Помилки та пропозиції:</strong> Створіть issue на <a href="https://github.com/nneeeooo/bebra-converter/issues">GitHub Issues</a>.</li>
+        <li><strong>Інші проєкти:</strong> Завітайте на <a href="https://andriilytvyn.pp.ua">andriilytvyn.pp.ua</a>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Релізи та ліцензія</h2>
+      <p class="sec-lead">
+        Завантажуйте NSIS-інсталятор або портативний <code>win-x64</code> zip на
+        <a href="https://github.com/nneeeooo/bebra-converter/releases">GitHub Releases</a>.
+        Код поширюється за ліцензією <a href="https://github.com/nneeeooo/bebra-converter/blob/main/LICENSE">MIT</a>.
+        Використовує <a href="https://github.com/dlemstra/Magick.NET">Magick.NET</a> 15.1 (Apache-2.0),
+        <a href="https://github.com/tompazourek/NaturalSort.Extension">NaturalSort.Extension</a> 4.4 (MIT)
+        та опціонально <a href="https://www.ghostscript.com/">Ghostscript</a> (AGPL-3.0).
+      </p>
+    </section>
+  </main>
+
+  <div class="pig-wrap">
+    <a class="pig-bubble" id="pig-bubble" href="https://andriilytvyn.pp.ua" target="_blank" rel="noopener noreferrer">
+      Завітай на andriilytvyn.pp.ua 🐷
+    </a>
+    <img class="pig-img" src="../pig.png" alt="Свинка">
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Magick.NET 15.1 (Apache-2.0) · NaturalSort.Extension 4.4 (MIT) · Ghostscript (AGPL-3.0)</span>
+      <span>Код: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const phrases = [
+      "Більше проєктів на моєму сайті 🐷",
+      "Завітай на andriilytvyn.pp.ua 👋",
+      "Потрібен моушн чи AI-креативи? Пиши! 🎬",
+      "Глянь інші мої роботи 🚀",
+      "Заходь на сайт 🐽",
+      "Відкритий до цікавих проєктів ✨"
+    ];
+    document.getElementById("pig-bubble").textContent =
+      phrases[Math.floor(Math.random() * phrases.length)];
+  </script>
+</body>
+</html>

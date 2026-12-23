@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEBRA converter - Windows Print-Prepress Image Converter</title>
+  <meta name="description" content="BEBRA (Batch Export, Border &amp; Raster Automation) - Windows desktop print-prepress image converter for TIFF, PDF, JPG, PNG, WebP, and BMP.">
+  <meta name="keywords" content="print prepress converter, tiff lzw converter windows, pdf to tiff prepress, cut marks generator, magick.net winforms, bebra converter">
+  <meta name="author" content="Andrii Lytvyn">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#09090b">
+  <link rel="canonical" href="https://nneeeooo.github.io/bebra-converter/">
+  <link rel="alternate" hreflang="en" href="https://nneeeooo.github.io/bebra-converter/">
+  <link rel="alternate" hreflang="uk" href="https://nneeeooo.github.io/bebra-converter/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://nneeeooo.github.io/bebra-converter/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:site_name" content="BEBRA converter">
+  <meta property="og:url" content="https://nneeeooo.github.io/bebra-converter/">
+  <meta property="og:title" content="BEBRA converter - Print-Prepress Image Converter for Windows">
+  <meta property="og:description" content="Batch-convert TIFF, PDF, JPG, PNG, WebP, and BMP to LZW TIFF with cut marks, DPI control, and automatic mm naming.">
+  <meta property="og:image" content="https://nneeeooo.github.io/bebra-converter/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BEBRA converter Windows print-prepress image converter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BEBRA converter - Print-Prepress Image Converter for Windows">
+  <meta name="twitter:description" content="Batch-convert TIFF, PDF, JPG, PNG, WebP, and BMP to LZW TIFF with cut marks, DPI control, and automatic mm naming.">
+  <meta name="twitter:image" content="https://nneeeooo.github.io/bebra-converter/og.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://nneeeooo.github.io/bebra-converter/#webpage",
+        "url": "https://nneeeooo.github.io/bebra-converter/",
+        "name": "BEBRA converter - Windows Print-Prepress Image Converter",
+        "description": "Windows desktop print-prepress image converter for TIFF, PDF, JPG, PNG, WebP, and BMP with LZW TIFF output, cut marks, and automatic mm naming.",
+        "isPartOf": {
+          "@id": "https://nneeeooo.github.io/bebra-converter/#app"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://nneeeooo.github.io/bebra-converter/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://nneeeooo.github.io/bebra-converter/#app",
+        "name": "BEBRA converter",
+        "softwareVersion": "0.1.1",
+        "operatingSystem": "Windows 10, Windows 11 (x64)",
+        "applicationCategory": "MultimediaApplication",
+        "url": "https://nneeeooo.github.io/bebra-converter/",
+        "downloadUrl": "https://github.com/nneeeooo/bebra-converter/releases/latest/download/bebra-converter-0.1.1-setup.exe",
+        "image": "https://nneeeooo.github.io/bebra-converter/og.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Andrii Lytvyn",
+          "url": "https://andriilytvyn.pp.ua"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #09090b;
+      --muted-bg: #18181b;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(ellipse 70% 42% at 50% 0%, rgba(6, 182, 212, 0.12), rgba(217, 70, 239, 0.05) 48%, transparent 72%), var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    main, .pig-wrap, footer { position: relative; z-index: 1; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+    .brand { font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--muted-bg);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    main { max-width: 960px; width: 100%; flex: 1; margin: 0 auto; padding: 64px 24px 48px; }
+    .hero { text-align: center; max-width: 660px; margin: 0 auto 44px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--muted-bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .hero-icon { display: block; margin: 0 auto 18px; width: 64px; height: 64px; image-rendering: auto; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .sub { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--muted-bg); }
+    .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn.primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 48px;
+    }
+    .preview-img {
+      max-width: 100%;
+      width: 416px;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .doc-section {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      margin-top: 40px;
+    }
+    .doc-section h2.sec-title {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .doc-section p.sec-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .doc-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .doc-list li { margin-bottom: 8px; }
+    .doc-list strong { color: var(--text); font-weight: 500; }
+    code { overflow-wrap: anywhere; word-break: break-word; }
+    .code {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--muted-bg);
+      padding: 14px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      overflow-x: auto;
+      margin: 14px 0 0;
+      line-height: 1.65;
+    }
+    .doc-section a { color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+    .doc-section a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .nav { padding: 10px 14px; gap: 8px; }
+      .brand { font-size: 0.8rem; white-space: nowrap; }
+      .nav-links { gap: 10px; font-size: 0.8rem; }
+      main { padding: 40px 16px 36px; }
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      background: rgba(9, 9, 11, 0.78);
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: #3f3f46; }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h2 svg { color: var(--muted); flex-shrink: 0; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+    .pig-wrap {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .pig-wrap { align-items: flex-end; padding-right: 48px; }
+    }
+    .pig-bubble {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      border-radius: 20px;
+      background: #fafafa;
+      color: #09090b;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      overflow-wrap: break-word;
+      margin-bottom: 4px;
+      transition: transform 0.2s;
+    }
+    .pig-bubble:hover { transform: translateY(-3px); }
+    .pig-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 36px;
+      width: 14px;
+      height: 14px;
+      background: #fafafa;
+      transform: rotate(45deg);
+      border-bottom-right-radius: 3px;
+    }
+    .pig-img {
+      width: 190px;
+      height: auto;
+      margin-bottom: -58px;
+      display: block;
+      filter: grayscale(100%) contrast(1.05);
+      opacity: 0.85;
+      transition: filter 0.3s, opacity 0.3s;
+    }
+    .pig-wrap:hover .pig-img { filter: grayscale(0%); opacity: 1; }
+    footer {
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .footer-inner a { color: var(--text); text-decoration: none; }
+    .footer-inner a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">bebra-converter</a>
+      <div class="nav-links">
+        <a href="https://github.com/nneeeooo/bebra-converter/releases/latest">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/>
+            <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>
+          </svg>
+          Releases
+        </a>
+        <a href="https://github.com/nneeeooo/bebra-converter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          GitHub
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a class="lang-btn active" href="./" hreflang="en">EN</a>
+          <a class="lang-btn" href="./uk/" hreflang="uk">UK</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-icon" src="icon.png" alt="BEBRA converter icon">
+      <div class="tags">
+        <span class="tag">
+          <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+            <rect x="0" y="0" width="5.5" height="5.5" fill="#F25022"/>
+            <rect x="6.5" y="0" width="5.5" height="5.5" fill="#7FBA00"/>
+            <rect x="0" y="6.5" width="5.5" height="5.5" fill="#00A4EF"/>
+            <rect x="6.5" y="6.5" width="5.5" height="5.5" fill="#FFB900"/>
+          </svg>
+          Windows x64
+        </span>
+        <span class="tag">.NET 4.8 WinForms</span>
+        <span class="tag">Magick.NET 15.1</span>
+        <span class="tag">NSIS Installer</span>
+      </div>
+      <h1>BEBRA converter</h1>
+      <p class="sub"><strong>B</strong>atch <strong>E</strong>xport, <strong>B</strong>order &amp; <strong>R</strong>aster <strong>A</strong>utomation — print-prepress image converter for Windows. Batch-export LZW TIFFs with cut marks, DPI control, and automatic millimeter naming.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/nneeeooo/bebra-converter/releases/latest/download/bebra-converter-0.1.1-setup.exe" download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          Download Installer (x64)
+        </a>
+        <a class="btn" href="https://github.com/nneeeooo/bebra-converter/releases/latest/download/bebra-converter-0.1.1-win-x64.zip" download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+            <path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
+          </svg>
+          Portable ZIP
+        </a>
+      </div>
+    </section>
+
+    <div class="preview-wrap">
+      <img class="preview-img" src="screenshot.png" alt="BEBRA converter main window showing file queue, DPI, cut marks, and metadata inspector">
+    </div>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Features</h2>
+      <p class="sec-lead">Built for fast, repeatable print-shop prepress workflows on <code>.tif</code>, <code>.tiff</code>, <code>.pdf</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.webp</code>, and <code>.bmp</code>.</p>
+      <div class="grid">
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h6"/>
+            </svg>
+            Batch LZW TIFF Export
+          </h2>
+          <p>Drag-and-drop queue with natural filename sorting, per-file <code>Count</code>, <code>DPI</code>, and <code>Transparency</code>, plus background conversion.</p>
+        </div>
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2v4H2"/><path d="M18 2v4h4"/><path d="M6 22v-4H2"/><path d="M18 22v-4h4"/><rect width="12" height="12" x="6" y="6"/>
+            </svg>
+            Cut Marks &amp; Auto Naming
+          </h2>
+          <p>Draw K-only CMYK or RGB gray <code>corners</code> (4 mm) and <code>border</code> marks with DPI-scaled stroke width and automatic <code>WxH</code> mm naming.</p>
+        </div>
+        <div class="card">
+          <h2>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
+            </svg>
+            Prepress Inspector &amp; Guards
+          </h2>
+          <p>Inspect mm dimensions, color space, DPI, compression, ICC profile, and layers. Multi-layer TIFFs are caught before RIP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Highlights</h2>
+      <ul class="doc-list">
+        <li><strong>Per-file queue settings:</strong> Multi-select files with <code>Ctrl+Click</code> or <code>Shift+Click</code> to apply <strong>Count</strong>, <strong>DPI</strong>, <strong>Gray</strong>, <strong>Cut marks</strong>, and <strong>Transparency</strong> individually or in groups.</li>
+        <li><strong>High-DPI ready:</strong> Configured for <code>PerMonitorV2</code> DPI awareness for crisp rendering on 100%-200%+ Windows displays.</li>
+        <li><strong>Rename Only mode:</strong> Standardize filenames with mm dimensions, <code>_Nsht</code> copy counts, and <code>print_</code> / <code>druk\</code> placement without re-encoding pixels.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">How the Prepress Pipeline Works</h2>
+      <p class="sec-lead">
+        Powered by Magick.NET 15.1 (<code>Q16-HDRI-OpenMP-x64</code>), every queued file runs on a background thread so the UI stays responsive during large batches.
+      </p>
+      <ul class="doc-list">
+        <li><strong>Raster &amp; TIFF conversion:</strong> Outputs flat, single-layer, LZW-compressed <code>.tif</code> files (<code>WriteLayers = false</code>). Resamples when target DPI differs from source DPI, and safely falls back to <code>72</code> DPI when metadata is missing.</li>
+        <li><strong>PDF rasterization:</strong> Renders multi-page PDFs directly at the chosen DPI (8-bit, using <code>TrimBox</code> and <code>CropBox</code>) via Ghostscript and saves each page with a 1-based page suffix (<code>_1</code>, <code>_2</code>, ...).</li>
+        <li><strong>Cut marks:</strong> Uses pure CMYK K-channel gray by default (or RGB gray for <code>sRGB</code> / <code>Adobe98</code>) with antialiasing disabled. Stroke thickness scales automatically: <code>1 px</code> (&lt;600 DPI), <code>2 px</code> (600-899 DPI), <code>3 px</code> (&gt;=900 DPI).</li>
+        <li><strong>Multi-layer TIFF guard:</strong> Rejects multi-layer TIFFs with a flatten warning instead of silently flattening layers.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Output Naming Rules</h2>
+      <p class="sec-lead">
+        Detects existing dimensions in both Latin <code>x</code> and Cyrillic <code>х</code>, avoids duplicate <code>print_</code> prefixes, and preserves original extensions in <strong>Rename Only</strong> mode.
+      </p>
+      <pre class="code">flyer.png              -> flyer_100x200_5sht.tif
+flyer.png (folder)     -> druk\flyer_100x200.tif
+poster_100x200.tif     -> print_poster_100x200.tif
+banner.jpg (rename)    -> print_banner_100x100_4sht.jpg
+book.pdf (page 3)      -> book_3_210x297.tif</pre>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Installation, Ghostscript &amp; SmartScreen</h2>
+      <ul class="doc-list">
+        <li><strong>Installer vs. Portable:</strong> Download <code>bebra-converter-0.1.1-setup.exe</code> for a guided NSIS installation to <code>Program Files\BEBRA converter</code> with Start Menu and Desktop shortcuts. Prefer zero installation? Extract <code>bebra-converter-0.1.1-win-x64.zip</code> and run <code>bebra-app.exe</code> directly.</li>
+        <li><strong>Ghostscript for PDFs:</strong> Raster and TIFF conversions work out of the box. To convert <code>.pdf</code> files, install 64-bit <a href="https://www.ghostscript.com/">Ghostscript</a> on Windows.</li>
+        <li><strong>Windows SmartScreen:</strong> Because the open-source executable is unsigned, Windows may show SmartScreen (<strong>More info</strong> -&gt; <strong>Run anyway</strong>) on first launch.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Support</h2>
+      <ul class="doc-list">
+        <li><strong>Requirements:</strong> Windows 10 / Windows 11 (<code>x64</code>) with <code>.NET Framework 4.8</code>.</li>
+        <li><strong>Documentation:</strong> Full technical docs live in the repository <a href="https://github.com/nneeeooo/bebra-converter/tree/main/wiki">wiki/</a>.</li>
+        <li><strong>Bugs &amp; Feedback:</strong> Open an issue on <a href="https://github.com/nneeeooo/bebra-converter/issues">GitHub Issues</a>.</li>
+        <li><strong>More Work:</strong> Visit <a href="https://andriilytvyn.pp.ua">andriilytvyn.pp.ua</a> for other projects and creatives.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section">
+      <h2 class="sec-title">Releases &amp; License</h2>
+      <p class="sec-lead">
+        Download the NSIS installer or portable <code>win-x64</code> zip from
+        <a href="https://github.com/nneeeooo/bebra-converter/releases">GitHub Releases</a>.
+        Code is licensed under the <a href="https://github.com/nneeeooo/bebra-converter/blob/main/LICENSE">MIT License</a>.
+        Built with <a href="https://github.com/dlemstra/Magick.NET">Magick.NET</a> 15.1 (Apache-2.0),
+        <a href="https://github.com/tompazourek/NaturalSort.Extension">NaturalSort.Extension</a> 4.4 (MIT),
+        and optional <a href="https://www.ghostscript.com/">Ghostscript</a> (AGPL-3.0).
+      </p>
+    </section>
+  </main>
+
+  <div class="pig-wrap">
+    <a class="pig-bubble" id="pig-bubble" href="https://andriilytvyn.pp.ua" target="_blank" rel="noopener noreferrer">
+      Visit my website 🐷
+    </a>
+    <img class="pig-img" src="pig.png" alt="Piggie">
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Magick.NET 15.1 (Apache-2.0) · NaturalSort.Extension 4.4 (MIT) · Ghostscript (AGPL-3.0)</span>
+      <span>Code: MIT © 2026 <a href="https://andriilytvyn.pp.ua">Andrii Lytvyn</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const phrases = [
+      "More projects on my website 🐷",
+      "Visit andriilytvyn.pp.ua 👋",
+      "Need motion or AI creatives? Hi! 🎬",
+      "Check out the rest of my work 🚀",
+      "Drop by my website 🐽",
+      "Open for cool projects ✨"
+    ];
+    document.getElementById("pig-bubble").textContent =
+      phrases[Math.floor(Math.random() * phrases.length)];
+  </script>
+</body>
+</html>
